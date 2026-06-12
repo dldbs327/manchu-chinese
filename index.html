@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="满语字母认读与十二字头入门学习网站，掌握满文字母与穆麟德拉丁转写对应关系。">
+  <title>满语字母认读 · ᠮᠠᠨᠵᡠ ᡥᡝᡵᡤᡝᠨ</title>
+  
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Ma+Shan+Zheng&family=Noto+Sans+Mongolian&family=Noto+Serif+SC:wght@400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <style>
+    /* CSS Variables & Design System */
+    :root {
+      --bg-primary: #fbf8f3;
+      --bg-secondary: #f5efe1;
+      --bg-card: #ffffff;
+      --text-primary: #2c221e;
+      --text-secondary: #5c4b41;
+      --primary-color: #1a3c2e;      /* Deep Forest Green */
+      --primary-light: #2a5845;
+      --accent-color: #b08d57;       /* Imperial Gold */
+      --accent-hover: #cca56c;
+      --correct-color: #3b7a57;      /* Jade Green */
+      --correct-bg: #edf5f1;
+      --incorrect-color: #a63a3a;    /* Ochre Red */
+      --incorrect-bg: #fdf2f2;
+      --border-color: #dcd0bc;
+      --border-focus: #b08d57;
+      
+      --shadow-sm: 0 2px 8px rgba(44, 34, 30, 0.06);
+      --shadow-md: 0 8px 20px rgba(44, 34, 30, 0.1);
+      --shadow-lg: 0 16px 36px rgba(44, 34, 30, 0.15);
+      
+      --font-manchu: 'Noto Sans Mongolian', sans-serif;
+      --font-serif: 'Noto Serif', Georgia, serif;
+      --font-chinese: 'Noto Serif SC', serif;
+      --font-artistic: 'Ma Shan Zheng', KaiTi, serif;
+    }
+
+    /* Reset & Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      background-color: var(--bg-primary);
+      /* Subtle parchment texture overlay */
+      background-image: 
+        radial-gradient(rgba(176, 141, 87, 0.05) 1px, transparent 0),
+        radial-gradient(rgba(176, 141, 87, 0.05) 1px, transparent 0);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      color: var(--text-primary);
+      font-family: var(--font-chinese);
+      line-height: 1.6;
+      position: relative;
+    }
+
+    /* Soft vignette edge */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: radial-gradient(circle, transparent 50%, rgba(26, 60, 46, 0.03) 100%);
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* Layout Containers */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header & Navigation */
+    .app-header {
+      background: rgba(251, 248, 243, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .logo-seal {
+      width: 42px;
+      height: 42px;
+      background-color: var(--primary-color);
+      border: 2px solid var(--accent-color);
+      color: var(--bg-primary);
+      font-family: var(--font-manchu);
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      writing-mode: vertical-lr;
+      text-orientation: mixed;
+      padding: 2px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+    }
+
+    .header-logo:hover .logo-seal {
+      transform: rotate(5deg) scale(1.05);
+    }
+
+    .logo-text h1 {
+      font-family: var(--font-artistic);
+      font-size: 1.5rem;
+      font-weight: normal;
+      color: var(--primary-color);
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .logo-text span {
+      font-family: var(--font-manchu);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: color 0.2s ease;
+      font-size: 1rem;
+    }
+
+    .nav-link:hover {
+      color: var(--primary-color);
+    }
+
+    .nav-btn {
+      background-color: transparent;
+      border: 1px solid var(--primary-color);
+      color: var(--primary-color);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-family: var(--font-chinese);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--primary-color);
+      color: var(--bg-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-btn.active-btn-style {
+      background-color: var(--primary-color);
+      color: var(--bg-primary);
+    }
+
+    /* Section Typography & Headers */
+    .section-padding {
+      padding: 80px 0;
+    }
+
+    .section-title-wrapper {
+      text-align: center;
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    .section-title-wrapper h2 {
+      font-family: var(--font-artistic);
+      font-size: 2.2rem;
+      color: var(--primary-color);
+      font-weight: normal;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .section-title-wrapper h2::after {
+      content: "";
+      display: block;
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+      margin: 8px auto 0;
+    }
+
+    .section-title-wrapper p {
+      font-family: var(--font-manchu);
+      font-size: 1.1rem;
+      color: var(--accent-color);
+      letter-spacing: 1px;
+    }
+
+    /* Section 1: Introduction Section */
+    #intro {
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .intro-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-card::after {
+      content: "";
+      position: absolute;
+      bottom: -30px;
+      right: -30px;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(176,141,87,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .intro-card h3 {
+      font-family: var(--font-artistic);
+      font-size: 1.6rem;
+      color: var(--primary-color);
+      font-weight: normal;
+      margin-bottom: 20px;
+      border-left: 4px solid var(--accent-color);
+      padding-left: 12px;
+      line-height: 1.2;
+    }
+
+    .intro-card p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      text-align: justify;
+      margin-bottom: 16px;
+    }
+
+    .intro-highlight-list {
+      list-style-type: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .intro-highlight-list li {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--primary-color);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    /* Section 2: Alphabet Grid & Filtering */
+    #alphabet {
+      background-color: var(--bg-primary);
+    }
+
+    .filter-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .filter-label {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      font-weight: bold;
+    }
+
+    .filter-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: var(--font-chinese);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-color);
+      color: var(--primary-color);
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent-color);
+      border-color: var(--accent-color);
+      color: var(--bg-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .alphabet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 28px;
+    }
+
+    .alphabet-group-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .alphabet-group-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .group-header {
+      background-color: var(--primary-color);
+      color: var(--bg-primary);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--accent-color);
+    }
+
+    .group-header h3 {
+      font-family: var(--font-artistic);
+      font-size: 1.3rem;
+      font-weight: normal;
+      letter-spacing: 1px;
+    }
+
+    .group-count {
+      font-size: 0.85rem;
+      background-color: rgba(255, 255, 255, 0.15);
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-family: var(--font-chinese);
+    }
+
+    .group-desc {
+      padding: 12px 20px 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    .group-letters {
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: flex-start;
+    }
+
+    /* Single Letter Card styling */
+    .letter-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-width: 60px;
+      height: 110px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .letter-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: transparent;
+      transition: background 0.25s ease;
+    }
+
+    .letter-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-sm);
+      border-color: var(--accent-color);
+      background-color: #ffffff;
+    }
+
+    .letter-card:hover::before {
+      background-color: var(--accent-color);
+    }
+
+    .letter-manchu {
+      font-family: var(--font-manchu);
+      font-size: 2.8rem;
+      writing-mode: vertical-lr;
+      text-orientation: mixed;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      /* Render fix for vertical text in some browsers */
+      line-height: 1;
+    }
+
+    .letter-translit {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-top: 6px;
+    }
+
+    /* Foreign Group Card */
+    .foreign-group-card {
+      border-style: dashed;
+    }
+
+    .foreign-header {
+      background-color: #4a4038;
+      border-bottom-color: #8c7d70;
+    }
+
+    .badge {
+      background-color: #8c7d70;
+    }
+
+    .foreign-card {
+      opacity: 0.8;
+      background-color: #f3f0ec;
+    }
+
+    .foreign-card:hover {
+      opacity: 1;
+      border-color: #8c7d70;
+    }
+
+    /* Section 3: Quiz/Practice Section */
+    #practice {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .quiz-mode-selector {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .mode-toggle-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-family: var(--font-chinese);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-toggle-btn:hover {
+      border-color: var(--accent-color);
+      color: var(--primary-color);
+    }
+
+    .mode-toggle-btn.active {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      color: var(--bg-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Quiz Container Box */
+    .quiz-container-box {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Progress and Stats bar */
+    .quiz-progress-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px 10px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      font-weight: bold;
+    }
+
+    .quiz-progress-bar-container {
+      height: 4px;
+      background-color: var(--bg-secondary);
+      width: 100%;
+      position: relative;
+    }
+
+    .quiz-progress-bar {
+      height: 100%;
+      background-color: var(--accent-color);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Animation and Card transition */
+    .quiz-question-card {
+      padding: 40px 32px;
+    }
+
+    /* Text display animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-15px); }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.35s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+    }
+
+    .fade-out {
+      animation: fadeOut 0.3s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+    }
+
+    .quiz-question-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      margin-bottom: 30px;
+      background: var(--bg-primary);
+      border: 1px dashed var(--border-color);
+      border-radius: 8px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .question-manchu {
+      font-family: var(--font-manchu);
+      font-size: 4.8rem;
+      writing-mode: vertical-lr;
+      text-orientation: mixed;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      margin-bottom: 16px;
+    }
+
+    .question-translit {
+      font-family: var(--font-serif);
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 16px;
+    }
+
+    .question-label {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-top: 10px;
+    }
+
+    /* Option Grid & Buttons */
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .option-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      min-height: 72px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-color);
+      background-color: var(--bg-primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .option-btn:disabled {
+      cursor: not-allowed;
+    }
+
+    .option-text-translit {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .option-text-manchu {
+      font-family: var(--font-manchu);
+      font-size: 2.2rem;
+      writing-mode: vertical-lr;
+      text-orientation: mixed;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+    }
+
+    .badge-icon {
+      font-size: 1.1rem;
+    }
+
+    /* Option States */
+    .option-btn.correct {
+      background-color: var(--correct-bg) !important;
+      border-color: var(--correct-color) !important;
+      color: var(--correct-color) !important;
+    }
+    
+    .option-btn.correct .option-text-translit, 
+    .option-btn.correct .option-text-manchu {
+      color: var(--correct-color) !important;
+    }
+
+    .option-btn.incorrect {
+      background-color: var(--incorrect-bg) !important;
+      border-color: var(--incorrect-color) !important;
+      color: var(--incorrect-color) !important;
+    }
+    
+    .option-btn.incorrect .option-text-translit, 
+    .option-btn.incorrect .option-text-manchu {
+      color: var(--incorrect-color) !important;
+    }
+
+    /* Results Screen */
+    .quiz-results-box {
+      padding: 40px 32px;
+      text-align: center;
+    }
+
+    .results-header h2 {
+      font-family: var(--font-artistic);
+      font-size: 2rem;
+      color: var(--primary-color);
+      font-weight: normal;
+      margin-bottom: 24px;
+    }
+
+    .results-score-circle {
+      width: 110px;
+      height: 110px;
+      border: 4px solid var(--accent-color);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      background-color: var(--bg-primary);
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    #final-score {
+      font-size: 2.4rem;
+      font-weight: bold;
+      color: var(--primary-color);
+      font-family: var(--font-serif);
+    }
+
+    .score-total {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      font-family: var(--font-serif);
+      margin-left: 2px;
+      margin-top: 8px;
+    }
+
+    /* Traditional Manchu Seal Style comment */
+    .results-manchu-seal {
+      margin: 15px auto;
+      padding: 10px;
+      border: 2px solid var(--incorrect-color); /* traditional red seal color */
+      color: var(--incorrect-color);
+      display: inline-block;
+      border-radius: 4px;
+      background-color: rgba(166, 58, 58, 0.03);
+    }
+
+    .seal-text {
+      font-family: var(--font-manchu);
+      font-size: 2.5rem;
+      writing-mode: vertical-lr;
+      text-orientation: mixed;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin: 0 auto 4px;
+    }
+
+    .seal-translit {
+      font-family: var(--font-chinese);
+      font-size: 0.95rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .results-comment {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 440px;
+      margin: 0 auto 30px;
+    }
+
+    /* Review section for wrong answers */
+    .results-review-section {
+      text-align: left;
+      margin-top: 32px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 28px;
+    }
+
+    .results-review-section h3 {
+      font-family: var(--font-artistic);
+      font-size: 1.4rem;
+      color: var(--primary-color);
+      font-weight: normal;
+      margin-bottom: 16px;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+
+    /* Review scrollbar styling */
+    .review-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    .review-list::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+      border-radius: 3px;
+    }
+    .review-list::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 3px;
+    }
+
+    .review-item {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .review-char-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 60px;
+      border-right: 1px solid var(--border-color);
+      padding-right: 15px;
+    }
+
+    .review-manchu {
+      font-family: var(--font-manchu);
+      font-size: 2.2rem;
+      writing-mode: vertical-lr;
+      text-orientation: mixed;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+    }
+
+    .review-translit {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .review-detail-col {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.9rem;
+    }
+
+    .review-label {
+      color: var(--text-secondary);
+    }
+
+    .font-bold {
+      font-weight: 700;
+    }
+
+    .review-val {
+      font-family: var(--font-serif);
+      font-weight: bold;
+    }
+    
+    .review-detail-col .review-val {
+      margin-left: 6px;
+    }
+
+    .correct-val {
+      color: var(--correct-color);
+    }
+
+    .incorrect-val {
+      color: var(--incorrect-color);
+    }
+
+    .review-group-name {
+      font-size: 0.8rem;
+      color: #8c7d70;
+      margin-top: 4px;
+    }
+
+    .perfect-badge {
+      background-color: var(--correct-bg);
+      border: 1px dashed var(--correct-color);
+      color: var(--correct-color);
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.05rem;
+    }
+
+    /* Actions Panel */
+    .results-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 36px;
+    }
+
+    .action-btn {
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-family: var(--font-chinese);
+      font-weight: 600;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .primary-action {
+      background-color: var(--primary-color);
+      color: var(--bg-primary);
+      border: 1px solid var(--primary-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .primary-action:hover {
+      background-color: var(--primary-light);
+      border-color: var(--primary-light);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .secondary-action {
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .secondary-action:hover {
+      border-color: var(--accent-color);
+      color: var(--primary-color);
+      transform: translateY(-2px);
+    }
+
+    /* Footer styling */
+    .app-footer {
+      background-color: var(--primary-color);
+      color: var(--bg-primary);
+      padding: 30px 0;
+      border-top: 4px solid var(--accent-color);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-manchu {
+      font-family: var(--font-manchu);
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    /* Interactive popup modal for letter details */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(44, 34, 30, 0.6);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      border: 2px solid var(--accent-color);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      transform: scale(0.9);
+      transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      font-size: 1.6rem;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: color 0.2s ease;
+      z-index: 10;
+    }
+
+    .modal-close:hover {
+      color: var(--incorrect-color);
+    }
+
+    .modal-body {
+      padding: 36px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .modal-manchu {
+      font-family: var(--font-manchu);
+      font-size: 5.5rem;
+      writing-mode: vertical-lr;
+      text-orientation: mixed;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+      border: 1px dashed var(--border-color);
+      padding: 10px 20px;
+      background-color: var(--bg-primary);
+      border-radius: 6px;
+    }
+
+    .modal-info h2 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      color: var(--primary-color);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .modal-speak-btn {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--primary-color);
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: var(--font-chinese);
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .modal-speak-btn:hover {
+      background-color: var(--accent-color);
+      color: var(--bg-primary);
+      border-color: var(--accent-color);
+    }
+
+    .modal-group {
+      font-size: 0.9rem;
+      color: var(--accent-color);
+      font-weight: bold;
+      margin-top: 8px;
+      margin-bottom: 20px;
+    }
+
+    .modal-writing-tip {
+      background-color: var(--bg-primary);
+      border-radius: 6px;
+      padding: 12px;
+      text-align: left;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .modal-writing-tip h4 {
+      font-weight: bold;
+      color: var(--primary-color);
+      margin-bottom: 4px;
+    }
+
+    /* Accessibility / Screen Readers */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* Media Queries for Mobile Responsiveness */
+    @media (max-width: 768px) {
+      .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .section-padding {
+        padding: 50px 0;
+      }
+
+      .header-container {
+        flex-direction: column;
+        height: auto;
+        padding: 12px 0;
+      }
+
+      .header-logo {
+        margin-bottom: 10px;
+      }
+
+      .header-nav {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        justify-content: flex-start;
+        gap: 12px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .nav-link {
+        font-size: 0.95rem;
+        flex-shrink: 0;
+      }
+
+      .nav-btn {
+        padding: 5px 12px;
+        font-size: 0.85rem;
+        flex-shrink: 0;
+      }
+
+      .alphabet-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .section-title-wrapper h2 {
+        font-size: 1.8rem;
+      }
+
+      .quiz-options-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .option-btn {
+        padding: 10px;
+        font-size: 1rem;
+        min-height: 64px;
+      }
+
+      .option-text-manchu {
+        font-size: 1.8rem;
+        height: 40px;
+      }
+
+      .question-manchu {
+        font-size: 4rem;
+        height: 85px;
+      }
+
+      .question-translit {
+        font-size: 2.8rem;
+      }
+
+      .results-actions {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .action-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header class="app-header">
+    <div class="container header-container">
+      <a href="#" class="header-logo" aria-label="满语字母认读主页">
+        <div class="logo-seal" aria-hidden="true">ᠮᠠᠨᠵᡠ</div>
+        <div class="logo-text">
+          <h1>满语字母认读</h1>
+          <span>ᠮᠠᠨᠵᡠ ᡥᡝᡵᡤᡝᠨ</span>
+        </div>
+      </a>
+      <nav class="header-nav" aria-label="主要导航">
+        <a href="#intro" class="nav-link">满语简介</a>
+        <a href="#alphabet" class="nav-link">字母表</a>
+        <button onclick="startQuizMode(1)" class="nav-btn" id="nav-btn-mode1">看满文选读音</button>
+        <button onclick="startQuizMode(2)" class="nav-btn" id="nav-btn-mode2">看读音选满文</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Intro Section -->
+    <section id="intro" class="section-padding" aria-labelledby="intro-heading">
+      <div class="container">
+        <div class="section-title-wrapper">
+          <h2 id="intro-heading">什么是满语与十二字头？</h2>
+          <p aria-hidden="true">ᠮᠠᠨᠵᡠ ᡤᡳᠰᡠᠨ ᡩᡝᡵᡳᠪᡠᠨ</p>
+        </div>
+        <div class="intro-grid">
+          <!-- Intro Card 1 -->
+          <article class="intro-card">
+            <h3>关于满语</h3>
+            <p>满语（Manju gisun）是满族的民族语言，属于阿尔泰语系满-通古斯语族。在清代，它作为全国官方语言与汉语并用，留下了浩瀚的清代历史档案与翻译文献。</p>
+            <p>满文字母由努尔哈赤于1599年命人参照蒙古文字创制（老满文），后经皇太极改良添加圈点（新满文）。满文在书写上具有独特美感，为<b>由上至下竖行书写，列由左至右流动</b>。</p>
+            <ul class="intro-highlight-list">
+              <li>竖写左流</li>
+              <li>拼音文字</li>
+              <li>历史官方语言</li>
+              <li>联合国濒危语言</li>
+            </ul>
+          </article>
+
+          <!-- Intro Card 2 -->
+          <article class="intro-card">
+            <h3>什么是“十二字头”</h3>
+            <p>清代的满文传统启蒙教学法将满文音节按韵尾不同归纳为十二类，称为<b>“十二字头”</b>：</p>
+            <p>其中，第一字头是所有基础辅音与元音组合的音节（共 131 个）；从第二至第十二字头，则是在这些基础音节后分别接续特定韵尾（如 i, r, n, ng, k, s, t, b, o, l, m）所形成的复合闭音节。</p>
+            <p>现代满语教学和学术研究一般采用国际通用的<b>穆麟德转写方案</b>（Paul Georg von Möllendorff，1892），用拉丁字母与满文字母实现精准的映射。</p>
+            <ul class="intro-highlight-list">
+              <li>第一字头：基础音节</li>
+              <li>共十二类韵尾</li>
+              <li>穆麟德转写对照</li>
+              <li>传统学习路线</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Alphabet Section -->
+    <section id="alphabet" class="section-padding" aria-labelledby="alphabet-heading">
+      <div class="container">
+        <div class="section-title-wrapper">
+          <h2 id="alphabet-heading">满文基础音节表</h2>
+          <p aria-hidden="true">ᠠ ᠪ ᠴ ᡩ ᡝ ᡶ ᡤ ᡥ ᡳ ᠵ ᡴ ᠯ</p>
+        </div>
+        
+        <!-- Filter Bar -->
+        <div class="filter-wrapper" role="group" aria-label="按元音过滤音节">
+          <span class="filter-label">元音结尾过滤：</span>
+          <button onclick="filterByVowel('all', this)" class="filter-btn active" id="filter-btn-all">全部</button>
+          <button onclick="filterByVowel('a', this)" class="filter-btn">接 a (ᠠ)</button>
+          <button onclick="filterByVowel('e', this)" class="filter-btn">接 e (ᡝ)</button>
+          <button onclick="filterByVowel('i', this)" class="filter-btn">接 i (ᡳ)</button>
+          <button onclick="filterByVowel('o', this)" class="filter-btn">接 o (ᠣ)</button>
+          <button onclick="filterByVowel('u', this)" class="filter-btn">接 u (ᡠ)</button>
+          <button onclick="filterByVowel('ū', this)" class="filter-btn">接 ū (ᡡ)</button>
+        </div>
+
+        <!-- Alphabet Group Card grid container (rendered dynamically by JS) -->
+        <div class="alphabet-grid" id="alphabet-grid">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Quiz/Practice Section -->
+    <section id="practice" class="section-padding" aria-labelledby="practice-heading">
+      <div class="container">
+        <div class="section-title-wrapper">
+          <h2 id="practice-heading">字母认读互动练习</h2>
+          <p aria-hidden="true">ᡴᡳᠴᡝᠪᡝ ᡥᡝᡵᡤᡝᠨ ᡨᠠᠴᡳᡥᡳ</p>
+        </div>
+
+        <!-- Selector within the section -->
+        <div class="quiz-mode-selector" role="group" aria-label="选择练习模式">
+          <button id="mode-btn-1" class="mode-toggle-btn active" onclick="startQuizMode(1)">模式一：看满文选读音</button>
+          <button id="mode-btn-2" class="mode-toggle-btn" onclick="startQuizMode(2)">模式二：看读音选满文</button>
+        </div>
+
+        <!-- Quiz Container -->
+        <div class="quiz-container-box">
+          
+          <!-- Ongoing Quiz Display Card -->
+          <div id="quiz-card-content">
+            <div class="quiz-progress-wrapper">
+              <div class="quiz-progress-text">进度：第 <span id="current-question-num">1</span> / 10 题</div>
+              <div class="quiz-score-text">当前得分：<span id="current-score">0</span></div>
+            </div>
+            
+            <div class="quiz-progress-bar-container">
+              <div id="quiz-progress-bar" class="quiz-progress-bar"></div>
+            </div>
+            
+            <div class="quiz-question-card">
+              <!-- Question Box -->
+              <div class="quiz-question-box" id="quiz-question-box">
+                <!-- Dynamically populated -->
+              </div>
+              
+              <!-- Options Grid (2x2 Buttons) -->
+              <div class="quiz-options-grid" id="quiz-options-grid">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Quiz Results Display Box (Hidden by default) -->
+          <div class="quiz-results-box" id="quiz-results-box" style="display: none;">
+            <div class="results-header">
+              <h2>练习评测结果</h2>
+              
+              <div class="results-score-circle">
+                <span id="final-score">0</span>
+                <span class="score-total">/ 10</span>
+              </div>
+              
+              <div>
+                <div class="results-manchu-seal" id="results-manchu-seal">
+                  <!-- JS will draw vertical seal text -->
+                </div>
+              </div>
+              
+              <p class="results-comment" id="results-comment">得分评语</p>
+            </div>
+            
+            <!-- review block -->
+            <div class="results-review-section">
+              <h3>错题强化回顾</h3>
+              <div class="review-list" id="review-list">
+                <!-- JS will draw review items here -->
+              </div>
+            </div>
+            
+            <!-- actions -->
+            <div class="results-actions">
+              <button onclick="restartQuiz()" class="action-btn primary-action">🔄 再来一次</button>
+              <button onclick="toggleQuizMode()" class="action-btn secondary-action">🔀 切换模式</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="app-footer">
+    <div class="container footer-content">
+      <div class="footer-manchu" aria-hidden="true">ᠮᠠᠨᠵᡠ ᡥᡝᡵᡤᡝᠨ ᡴᡳᠴᡝᠪᡝ</div>
+      <p>© 2026 满语字母认读学习网站. Noto Sans Mongolian 字体由 Google Fonts 提供支持.</p>
+      <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 5px;">本站完全运行于本地浏览器，无后台数据传输。</p>
+    </div>
+  </footer>
+
+  <!-- Interactive popup modal for letter details -->
+  <div id="detail-modal" class="modal-overlay" style="display: none;" onclick="closeModal()" role="dialog" aria-modal="true" aria-labelledby="modal-translit">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()" aria-label="关闭详情">×</button>
+      <div class="modal-body">
+        <div class="modal-manchu" id="modal-manchu" aria-label="满文字符"></div>
+        <div class="modal-info">
+          <h2 id="modal-translit"></h2>
+          <button onclick="speakCurrentModal()" class="modal-speak-btn" id="modal-speak-btn" aria-label="发音朗读">🔊 听音 (Phonetic)</button>
+          <p class="modal-group" id="modal-group"></p>
+          <div class="modal-writing-tip">
+            <h4>💡 满文拼写提示</h4>
+            <p>满文字母是拼音文字，在实际连写单词中，辅音和元音字母会根据在单词中的位置（词首、词中、词尾）产生字形变形连写。这里展示的是基础的音节/独立形式。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ----------------------------------------------------
+    // JS DATABASE - 105 Basic Syllables & 6 Foreign Letters
+    // ----------------------------------------------------
+    const SYLLABLES = [
+      // 元音 (6个)
+      { manchu: 'ᠠ', translit: 'a', group: 'vowels', groupName: '元音' },
+      { manchu: 'ᡝ', translit: 'e', group: 'vowels', groupName: '元音' },
+      { manchu: 'ᡳ', translit: 'i', group: 'vowels', groupName: '元音' },
+      { manchu: 'ᠣ', translit: 'o', group: 'vowels', groupName: '元音' },
+      { manchu: 'ᡠ', translit: 'u', group: 'vowels', groupName: '元音' },
+      { manchu: 'ᡡ', translit: 'ū', group: 'vowels', groupName: '元音' },
+
+      // n 组 (6个)
+      { manchu: 'ᠨᠠ', translit: 'na', group: 'n', groupName: 'n 组' },
+      { manchu: 'ᠨᡝ', translit: 'ne', group: 'n', groupName: 'n 组' },
+      { manchu: 'ᠨᡳ', translit: 'ni', group: 'n', groupName: 'n 组' },
+      { manchu: 'ᠨᠣ', translit: 'no', group: 'n', groupName: 'n 组' },
+      { manchu: 'ᠨᡠ', translit: 'nu', group: 'n', groupName: 'n 组' },
+      { manchu: 'ᠨᡡ', translit: 'nū', group: 'n', groupName: 'n 组' },
+
+      // k/g/h 组（阳性，接 a/o/ū） (9个)
+      { manchu: 'ᡴᠠ', translit: 'ka', group: 'kgh_yang', groupName: 'k/g/h 组 (阳性)' },
+      { manchu: 'ᡤᠠ', translit: 'ga', group: 'kgh_yang', groupName: 'k/g/h 组 (阳性)' },
+      { manchu: 'ᡥᠠ', translit: 'ha', group: 'kgh_yang', groupName: 'k/g/h 组 (阳性)' },
+      { manchu: 'ᡴᠣ', translit: 'ko', group: 'kgh_yang', groupName: 'k/g/h 组 (阳性)' },
+      { manchu: 'ᡤᠣ', translit: 'go', group: 'kgh_yang', groupName: 'k/g/h 组 (阳性)' },
+      { manchu: 'ᡥᠣ', translit: 'ho', group: 'kgh_yang', groupName: 'k/g/h 组 (阳性)' },
+      { manchu: 'ᡴᡡ', translit: 'kū', group: 'kgh_yang', groupName: 'k/g/h 组 (阳性)' },
+      { manchu: 'ᡤᡡ', translit: 'gū', group: 'kgh_yang', groupName: 'k/g/h 组 (阳性)' },
+      { manchu: 'ᡥᡡ', translit: 'hū', group: 'kgh_yang', groupName: 'k/g/h 组 (阳性)' },
+
+      // b/p 组 (12个)
+      { manchu: 'ᠪᠠ', translit: 'ba', group: 'bp', groupName: 'b/p 组' },
+      { manchu: 'ᠪᡝ', translit: 'be', group: 'bp', groupName: 'b/p 组' },
+      { manchu: 'ᠪᡳ', translit: 'bi', group: 'bp', groupName: 'b/p 组' },
+      { manchu: 'ᠪᠣ', translit: 'bo', group: 'bp', groupName: 'b/p 组' },
+      { manchu: 'ᠪᡠ', translit: 'bu', group: 'bp', groupName: 'b/p 组' },
+      { manchu: 'ᠪᡡ', translit: 'bū', group: 'bp', groupName: 'b/p 组' },
+      { manchu: 'ᡦᠠ', translit: 'pa', group: 'bp', groupName: 'b/p 组', unicodeOverride: 'ᡦᠠ' }, /* Use correct PA: ᡦᠠ */
+      { manchu: 'ᡦᡝ', translit: 'pe', group: 'bp', groupName: 'b/p 组' },
+      { manchu: 'ᡦᡳ', translit: 'pi', group: 'bp', groupName: 'b/p 组' },
+      { manchu: 'ᡦᠣ', translit: 'po', group: 'bp', groupName: 'b/p 组' },
+      { manchu: 'ᡦᡠ', translit: 'pu', group: 'bp', groupName: 'b/p 组' },
+      { manchu: 'ᡦᡡ', translit: 'pū', group: 'bp', groupName: 'b/p 组' },
+
+      // s/š 组 (12个)
+      { manchu: 'ᠰᠠ', translit: 'sa', group: 'ssh', groupName: 's/š 组' },
+      { manchu: 'ᠰᡝ', translit: 'se', group: 'ssh', groupName: 's/š 组' },
+      { manchu: 'ᠰᡳ', translit: 'si', group: 'ssh', groupName: 's/š 组' },
+      { manchu: 'ᠰᠣ', translit: 'so', group: 'ssh', groupName: 's/š 组' },
+      { manchu: 'ᠰᡠ', translit: 'su', group: 'ssh', groupName: 's/š 组' },
+      { manchu: 'ᠰᡡ', translit: 'sū', group: 'ssh', groupName: 's/š 组' },
+      { manchu: 'ᡧᠠ', translit: 'ša', group: 'ssh', groupName: 's/š 组' },
+      { manchu: 'ᡧᡝ', translit: 'še', group: 'ssh', groupName: 's/š 组' },
+      { manchu: 'ᡧᡳ', translit: 'ši', group: 'ssh', groupName: 's/š 组' },
+      { manchu: 'ᡧᠣ', translit: 'šo', group: 'ssh', groupName: 's/š 组' },
+      { manchu: 'ᡧᡠ', translit: 'šu', group: 'ssh', groupName: 's/š 组' },
+      { manchu: 'ᡧᡡ', translit: 'šū', group: 'ssh', groupName: 's/š 组' },
+
+      // t/d 组 (10个)
+      { manchu: 'ᡨᠠ', translit: 'ta', group: 'td', groupName: 't/d 组' },
+      { manchu: 'ᡩᠠ', translit: 'da', group: 'td', groupName: 't/d 组' },
+      { manchu: 'ᡨᡝ', translit: 'te', group: 'td', groupName: 't/d 组' },
+      { manchu: 'ᡩᡝ', translit: 'de', group: 'td', groupName: 't/d 组' },
+      { manchu: 'ᡨᡳ', translit: 'ti', group: 'td', groupName: 't/d 组' },
+      { manchu: 'ᡩᡳ', translit: 'di', group: 'td', groupName: 't/d 组' },
+      { manchu: 'ᡨᠣ', translit: 'to', group: 'td', groupName: 't/d 组' },
+      { manchu: 'ᡩᠣ', translit: 'do', group: 'td', groupName: 't/d 组' },
+      { manchu: 'ᡨᡠ', translit: 'tu', group: 'td', groupName: 't/d 组' },
+      { manchu: 'ᡩᡠ', translit: 'du', group: 'td', groupName: 't/d 组' },
+
+      // l/m 组 (12个)
+      { manchu: 'ᠯᠠ', translit: 'la', group: 'lm', groupName: 'l/m 组' },
+      { manchu: 'ᠯᡝ', translit: 'le', group: 'lm', groupName: 'l/m 组' },
+      { manchu: 'ᠯᡳ', translit: 'li', group: 'lm', groupName: 'l/m 组' },
+      { manchu: 'ᠯᠣ', translit: 'lo', group: 'lm', groupName: 'l/m 组' },
+      { manchu: 'ᠯᡠ', translit: 'lu', group: 'lm', groupName: 'l/m 组' },
+      { manchu: 'ᠯᡡ', translit: 'lū', group: 'lm', groupName: 'l/m 组' },
+      { manchu: 'ᠮᠠ', translit: 'ma', group: 'lm', groupName: 'l/m 组' },
+      { manchu: 'ᠮᡝ', translit: 'me', group: 'lm', groupName: 'l/m 组' },
+      { manchu: 'ᠮᡳ', translit: 'mi', group: 'lm', groupName: 'l/m 组' },
+      { manchu: 'ᠮᠣ', translit: 'mo', group: 'lm', groupName: 'l/m 组' },
+      { manchu: 'ᠮᡠ', translit: 'mu', group: 'lm', groupName: 'l/m 组' },
+      { manchu: 'ᠮᡡ', translit: 'mū', group: 'lm', groupName: 'l/m 组' },
+
+      // c/j 组 (12个)
+      { manchu: 'ᠴᠠ', translit: 'ca', group: 'cj', groupName: 'c/j 组' },
+      { manchu: 'ᠴᡝ', translit: 'ce', group: 'cj', groupName: 'c/j 组' },
+      { manchu: 'ᠴᡳ', translit: 'ci', group: 'cj', groupName: 'c/j 组' },
+      { manchu: 'ᠴᠣ', translit: 'co', group: 'cj', groupName: 'c/j 组' },
+      { manchu: 'ᠴᡠ', translit: 'cu', group: 'cj', groupName: 'c/j 组' },
+      { manchu: 'ᠴᡡ', translit: 'cū', group: 'cj', groupName: 'c/j 组' },
+      { manchu: 'ᠵᠠ', translit: 'ja', group: 'cj', groupName: 'c/j 组' },
+      { manchu: 'ᠵᡝ', translit: 'je', group: 'cj', groupName: 'c/j 组' },
+      { manchu: 'ᠵᡳ', translit: 'ji', group: 'cj', groupName: 'c/j 组' },
+      { manchu: 'ᠵᠣ', translit: 'jo', group: 'cj', groupName: 'c/j 组' },
+      { manchu: 'ᠵᡠ', translit: 'ju', group: 'cj', groupName: 'c/j 组' },
+      { manchu: 'ᠵᡡ', translit: 'jū', group: 'cj', groupName: 'c/j 组' },
+
+      // y 组 (5个)
+      { manchu: 'ᠶᠠ', translit: 'ya', group: 'y', groupName: 'y 组' },
+      { manchu: 'ᠶᡝ', translit: 'ye', group: 'y', groupName: 'y 组' },
+      { manchu: 'ᠶᠣ', translit: 'yo', group: 'y', groupName: 'y 组' },
+      { manchu: 'ᠶᡠ', translit: 'yu', group: 'y', groupName: 'y 组' },
+      { manchu: 'ᠶᡡ', translit: 'yū', group: 'y', groupName: 'y 组' },
+
+      // k/g/h 组（阴性，接 e/i/u） (9个)
+      { manchu: 'ᡴᡝ', translit: 'ke', group: 'kgh_yin', groupName: 'k/g/h 组 (阴性)' },
+      { manchu: 'ᡤᡝ', translit: 'ge', group: 'kgh_yin', groupName: 'k/g/h 组 (阴性)' },
+      { manchu: 'ᡥᡝ', translit: 'he', group: 'kgh_yin', groupName: 'k/g/h 组 (阴性)' },
+      { manchu: 'ᡴᡳ', translit: 'ki', group: 'kgh_yin', groupName: 'k/g/h 组 (阴性)' },
+      { manchu: 'ᡤᡳ', translit: 'gi', group: 'kgh_yin', groupName: 'k/g/h 组 (阴性)' },
+      { manchu: 'ᡥᡳ', translit: 'hi', group: 'kgh_yin', groupName: 'k/g/h 组 (阴性)' },
+      { manchu: 'ᡴᡠ', translit: 'ku', group: 'kgh_yin', groupName: 'k/g/h 组 (阴性)' },
+      { manchu: 'ᡤᡠ', translit: 'gu', group: 'kgh_yin', groupName: 'k/g/h 组 (阴性)' },
+      { manchu: 'ᡥᡠ', translit: 'hu', group: 'kgh_yin', groupName: 'k/g/h 组 (阴性)' },
+
+      // r/f/w 组 (12个)
+      { manchu: 'ᡵᠠ', translit: 'ra', group: 'rfw', groupName: 'r/f/w 组' },
+      { manchu: 'ᡵᡝ', translit: 're', group: 'rfw', groupName: 'r/f/w 组' },
+      { manchu: 'ᡵᡳ', translit: 'ri', group: 'rfw', groupName: 'r/f/w 组' },
+      { manchu: 'ᡵᠣ', translit: 'ro', group: 'rfw', groupName: 'r/f/w 组' },
+      { manchu: 'ᡵᡠ', translit: 'ru', group: 'rfw', groupName: 'r/f/w 组' },
+      { manchu: 'ᡶᠠ', translit: 'fa', group: 'rfw', groupName: 'r/f/w 组' },
+      { manchu: 'ᡶᡝ', translit: 'fe', group: 'rfw', groupName: 'r/f/w 组' },
+      { manchu: 'ᡶᡳ', translit: 'fi', group: 'rfw', groupName: 'r/f/w 组' },
+      { manchu: 'ᡶᠣ', translit: 'fo', group: 'rfw', groupName: 'r/f/w 组' },
+      { manchu: 'ᡶᡠ', translit: 'fu', group: 'rfw', groupName: 'r/f/w 组' },
+      { manchu: 'ᠸᠠ', translit: 'wa', group: 'rfw', groupName: 'r/f/w 组' },
+      { manchu: 'ᠸᡝ', translit: 'we', group: 'rfw', groupName: 'r/f/w 组' }
+    ];
+
+    // Clean up specific Unicode quirks if necessary
+    SYLLABLES.forEach(s => {
+      if (s.unicodeOverride) {
+        s.manchu = s.unicodeOverride;
+      }
+    });
+
+    const FOREIGN_SYLLABLES = [
+      { manchu: 'ᠺ', translit: "k'", desc: '用于拼写汉语的送气清软腭塞音 [kʰ]（汉语拼音 k，如“科”）' },
+      { manchu: 'ᡬ', translit: "g'", desc: '用于拼写汉语的浊软腭塞音 [g]（汉语拼音 g，如“葛”）' },
+      { manchu: 'ᡭ', translit: "h'", desc: '用于拼写汉语的清软腭擦音 [x]（汉语拼音 h，如“赫”）' },
+      { manchu: 'ᡮ', translit: "ts'", desc: '用于拼写汉语的送气清齿龈塞擦音 [tsʰ]（汉语拼音 c，如“慈”）' },
+      { manchu: 'ᡯ', translit: 'dz', desc: '用于拼写汉语的浊齿龈塞擦音 [dz]（汉语拼音 z，如“子”）' },
+      { manchu: 'ᡰ', translit: 'ž', desc: '用于拼写汉语的浊卷舌擦音 [ʐ]（汉语拼音 r，如“日”）' }
+    ];
+
+    // ----------------------------------------------------
+    // ALPHABET RENDERER & FILTERING
+    // ----------------------------------------------------
+    let currentVowelFilter = 'all';
+
+    function renderAlphabet() {
+      const container = document.getElementById('alphabet-grid');
+      container.innerHTML = '';
+
+      // 1. Group the syllables by group ID
+      const groupedData = {};
+      
+      SYLLABLES.forEach(item => {
+        // Apply filter check
+        if (currentVowelFilter !== 'all') {
+          // Check what vowel the translit ends with.
+          // Note: translit ends with vowels: 'a', 'e', 'i', 'o', 'u', 'ū' (which might be 'u' with bar)
+          const endsWithVowel = item.translit.endsWith(currentVowelFilter);
+          // Special cases like vowels themselves
+          if (item.group === 'vowels' && item.translit !== currentVowelFilter) {
+            return; // skip if we are filtering vowels group to a specific vowel
+          }
+          if (item.group !== 'vowels' && !endsWithVowel) {
+            return; // skip if doesn't match ending
+          }
+        }
+
+        if (!groupedData[item.group]) {
+          groupedData[item.group] = {
+            id: item.group,
+            name: item.groupName,
+            items: []
+          };
+        }
+        groupedData[item.group].items.push(item);
+      });
+
+      // Render standard groups
+      const orderOfGroups = ['vowels', 'n', 'kgh_yang', 'bp', 'ssh', 'td', 'lm', 'cj', 'y', 'kgh_yin', 'rfw'];
+      
+      orderOfGroups.forEach(groupId => {
+        const group = groupedData[groupId];
+        if (!group || group.items.length === 0) return; // skip if filtered out empty
+
+        const groupCard = document.createElement('div');
+        groupCard.className = 'alphabet-group-card';
+        groupCard.innerHTML = `
+          <div class="group-header">
+            <h3>${group.name}</h3>
+            <span class="group-count">${group.items.length} 个音节</span>
+          </div>
+          <div class="group-letters">
+            ${group.items.map(item => `
+              <button class="letter-card" onclick="speakOrShowSyllable('${item.translit}', '${item.manchu}')" title="点击查看详情和发音">
+                <span class="letter-manchu" aria-label="满文字符 ${item.manchu}">${item.manchu}</span>
+                <span class="letter-translit">${item.translit}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        container.appendChild(groupCard);
+      });
+
+      // Render foreign group if filter is 'all'
+      if (currentVowelFilter === 'all') {
+        const foreignCard = document.createElement('div');
+        foreignCard.className = 'alphabet-group-card foreign-group-card';
+        foreignCard.innerHTML = `
+          <div class="group-header foreign-header">
+            <h3>外来语字母组</h3>
+            <span class="group-count badge">不参与练习</span>
+          </div>
+          <p class="group-desc">用以拼写汉语、梵文等外来借词的特殊字母（阿礼嘎礼/特定借词字形）。</p>
+          <div class="group-letters">
+            ${FOREIGN_SYLLABLES.map(item => `
+              <button class="letter-card foreign-card" onclick="speakOrShowSyllable('${item.translit}', '${item.manchu}', true)" title="${item.desc} (点击听音)">
+                <span class="letter-manchu" aria-label="外来语满文字符 ${item.manchu}">${item.manchu}</span>
+                <span class="letter-translit">${item.translit}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        container.appendChild(foreignCard);
+      }
+    }
+
+    function filterByVowel(vowel, btnEl) {
+      currentVowelFilter = vowel;
+      
+      // Update filter button states
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      filterBtns.forEach(btn => btn.classList.remove('active'));
+      
+      // Select the correct button
+      if (btnEl) {
+        btnEl.classList.add('active');
+      }
+      
+      // Re-render
+      renderAlphabet();
+    }
+
+    // ----------------------------------------------------
+    // TTS SOUND SYNTHESIS
+    // ----------------------------------------------------
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        // Cancel ongoing speakings
+        window.speechSynthesis.cancel();
+        
+        // Phonetically tweak Möllendorff characters for WebSpeech engine (en-US phonetic approach)
+        let phonetics = text
+          .replace(/ū/g, 'oo')
+          .replace(/ū/g, 'u')
+          .replace(/š/g, 'sh')
+          .replace(/c/g, 'ch')
+          .replace(/j/g, 'j')
+          .replace(/y/g, 'y');
+          
+        const utterance = new SpeechSynthesisUtterance(phonetics);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.75; // Slower rate for clear phonetic spelling
+        utterance.pitch = 1.0;
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    // Modal triggers
+    let modalSpeechPayload = '';
+    
+    function speakOrShowSyllable(translit, manchu, isForeign = false) {
+      const modal = document.getElementById('detail-modal');
+      const modalManchu = document.getElementById('modal-manchu');
+      const modalTranslit = document.getElementById('modal-translit');
+      const modalGroup = document.getElementById('modal-group');
+      const modalTipText = document.querySelector('.modal-writing-tip p');
+      
+      modalManchu.innerText = manchu;
+      modalTranslit.innerText = translit;
+      
+      modalSpeechPayload = translit; // set vocal payload
+      
+      if (isForeign) {
+        const item = FOREIGN_SYLLABLES.find(f => f.translit === translit);
+        modalGroup.innerText = '类别：特定外来语/借词字母 (阿礼嘎礼)';
+        modalTipText.innerText = item ? item.desc : '此字母仅用于翻译和对应汉语借词或特定宗教（梵/藏）词汇，不参与音节拼接练习。';
+      } else {
+        const item = SYLLABLES.find(s => s.translit === translit && s.manchu === manchu);
+        modalGroup.innerText = `所属分组：${item ? item.groupName : '核心基础字头'}`;
+        modalTipText.innerText = '满文字母在实际连写单词中，辅音和元音字母会根据在单词中的位置（词首、词中、词尾）产生字形变形连写。这里展示的是基础的音节/独立形式。';
+      }
+      
+      modal.style.display = 'flex';
+      // Trigger browser reflow for transitions
+      modal.offsetHeight;
+      modal.classList.add('active');
+      
+      // Auto speak when clicking details
+      speakText(translit);
+    }
+    
+    function speakCurrentModal() {
+      if (modalSpeechPayload) {
+        speakText(modalSpeechPayload);
+      }
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('active');
+      setTimeout(() => {
+        modal.style.display = 'none';
+      }, 250);
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // ----------------------------------------------------
+    // SHUFFLE & QUIZ ENGINE
+    // ----------------------------------------------------
+    let quizState = {
+      currentMode: 1,      // 1: Look at Manchu, choose Translit; 2: Look at Translit, choose Manchu
+      questions: [],       // Array of 10 questions
+      currentIndex: 0,     // Current question pointer
+      score: 0,            // Score count
+      isTransitioning: false, // Locking user interactions during feedback
+      wrongAnswers: []     // Store failed questions for reinforcement review
+    };
+
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // Get 3 distractors from the same group to maintain high-difficulty context
+    function getGroupDistractors(target) {
+      // Get all other syllables in the same consonant group
+      let siblings = SYLLABLES.filter(s => s.group === target.group && s.translit !== target.translit);
+      
+      siblings = shuffleArray(siblings);
+      const distractors = [];
+      
+      // Take up to 3 siblings
+      for (let i = 0; i < Math.min(3, siblings.length); i++) {
+        distractors.push(siblings[i]);
+      }
+      
+      // Fallback: If group doesn't have enough elements (should not happen since min size is 5 in y group), 
+      // fill with other random items
+      if (distractors.length < 3) {
+        let others = SYLLABLES.filter(s => s.group !== target.group);
+        others = shuffleArray(others);
+        while (distractors.length < 3 && others.length > 0) {
+          const item = others.pop();
+          if (!distractors.includes(item)) {
+            distractors.push(item);
+          }
+        }
+      }
+      
+      return distractors;
+    }
+
+    function generateQuizPool(count) {
+      // Pick random distinct syllables from entire SYLLABLES list
+      const shuffled = shuffleArray(SYLLABLES);
+      const targets = shuffled.slice(0, count);
+      
+      return targets.map(target => {
+        const distractors = getGroupDistractors(target);
+        // Combine and shuffle the options
+        const options = shuffleArray([target, ...distractors]);
+        return {
+          target: target,
+          options: options
+        };
+      });
+    }
+
+    function startQuizMode(mode) {
+      quizState.currentMode = mode;
+      quizState.currentIndex = 0;
+      quizState.score = 0;
+      quizState.isTransitioning = false;
+      quizState.wrongAnswers = [];
+      
+      // Update top navigation buttons state
+      document.getElementById('nav-btn-mode1').classList.remove('active-btn-style');
+      document.getElementById('nav-btn-mode2').classList.remove('active-btn-style');
+      if (mode === 1) document.getElementById('nav-btn-mode1').classList.add('active-btn-style');
+      if (mode === 2) document.getElementById('nav-btn-mode2').classList.add('active-btn-style');
+
+      // Update quiz section buttons state
+      document.getElementById('mode-btn-1').classList.remove('active');
+      document.getElementById('mode-btn-2').classList.remove('active');
+      document.getElementById(`mode-btn-${mode}`).classList.add('active');
+
+      // Swap views: show quiz block, hide results block
+      document.getElementById('quiz-card-content').style.display = 'block';
+      document.getElementById('quiz-results-box').style.display = 'none';
+
+      // Load new 10 questions
+      quizState.questions = generateQuizPool(10);
+      
+      // Render question card
+      renderQuizQuestion();
+
+      // Smooth scroll to practice container
+      const quizSection = document.getElementById('practice');
+      quizSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderQuizQuestion() {
+      const qNumEl = document.getElementById('current-question-num');
+      const scoreEl = document.getElementById('current-score');
+      const progressBar = document.getElementById('quiz-progress-bar');
+      const qBox = document.getElementById('quiz-question-box');
+      const oGrid = document.getElementById('quiz-options-grid');
+
+      // Reset values
+      qNumEl.innerText = quizState.currentIndex + 1;
+      scoreEl.innerText = quizState.score;
+      
+      const progressPercent = (quizState.currentIndex / 10) * 100;
+      progressBar.style.width = `${progressPercent}%`;
+
+      // Clear previous HTML
+      qBox.innerHTML = '';
+      oGrid.innerHTML = '';
+
+      // Trigger animations
+      qBox.className = 'quiz-question-box fade-in';
+      oGrid.className = 'quiz-options-grid fade-in';
+
+      const currentQ = quizState.questions[quizState.currentIndex];
+
+      // Render based on mode
+      if (quizState.currentMode === 1) {
+        // Mode 1: Look at Manchu, choose Translit
+        qBox.innerHTML = `
+          <div class="question-manchu" aria-label="问：满文字符">${currentQ.target.manchu}</div>
+          <div class="question-label">这个满文对应的穆麟德转写读音是？</div>
+        `;
+      } else {
+        // Mode 2: Look at Translit, choose Manchu
+        qBox.innerHTML = `
+          <div class="question-translit">${currentQ.target.translit}</div>
+          <div class="question-label">这个穆麟德读音对应的满文字母是？</div>
+        `;
+      }
+
+      // Render option buttons
+      currentQ.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        
+        if (quizState.currentMode === 1) {
+          btn.innerHTML = `<span class="option-text-translit">${opt.translit}</span>`;
+        } else {
+          btn.innerHTML = `<span class="option-text-manchu" aria-label="${opt.manchu}">${opt.manchu}</span>`;
+        }
+
+        btn.onclick = () => onOptionSelected(btn, opt);
+        oGrid.appendChild(btn);
+      });
+    }
+
+    function onOptionSelected(selectedBtn, selectedOpt) {
+      if (quizState.isTransitioning) return;
+      quizState.isTransitioning = true;
+
+      const currentQ = quizState.questions[quizState.currentIndex];
+      const isCorrect = (selectedOpt.translit === currentQ.target.translit);
+
+      // Disable all buttons immediately
+      const buttons = document.querySelectorAll('#quiz-options-grid .option-btn');
+      buttons.forEach(btn => btn.disabled = true);
+
+      // Feedback styles
+      if (isCorrect) {
+        quizState.score++;
+        selectedBtn.classList.add('correct');
+        selectedBtn.innerHTML += ' <span class="badge-icon" aria-hidden="true">✅</span>';
+        speakText(currentQ.target.translit); // Speak correct answer
+      } else {
+        selectedBtn.classList.add('incorrect');
+        selectedBtn.innerHTML += ' <span class="badge-icon" aria-hidden="true">❌</span>';
+        
+        // Highlight correct button
+        buttons.forEach((btn, index) => {
+          const opt = currentQ.options[index];
+          if (opt.translit === currentQ.target.translit) {
+            btn.classList.add('correct');
+            btn.innerHTML += ' <span class="badge-icon" aria-hidden="true">✅</span>';
+          }
+        });
+
+        // Store wrong answers for review screen
+        quizState.wrongAnswers.push({
+          target: currentQ.target,
+          userChoice: selectedOpt
+        });
+      }
+
+      // Update intermediate score display
+      document.getElementById('current-score').innerText = quizState.score;
+
+      // 1.2s Timeout delay to let user digest feedback
+      setTimeout(() => {
+        // Fade out transition
+        const qBox = document.getElementById('quiz-question-box');
+        const oGrid = document.getElementById('quiz-options-grid');
+        qBox.classList.replace('fade-in', 'fade-out');
+        oGrid.classList.replace('fade-in', 'fade-out');
+
+        setTimeout(() => {
+          quizState.currentIndex++;
+          
+          if (quizState.currentIndex < 10) {
+            quizState.isTransitioning = false;
+            renderQuizQuestion();
+          } else {
+            showQuizResults();
+          }
+        }, 300); // match css fadeout duration
+      }, 1200);
+    }
+
+    function showQuizResults() {
+      // Ensure progress bar fills to 100%
+      document.getElementById('quiz-progress-bar').style.width = '100%';
+
+      // Switch display blocks
+      document.getElementById('quiz-card-content').style.display = 'none';
+      document.getElementById('quiz-results-box').style.display = 'block';
+
+      // Render score
+      document.getElementById('final-score').innerText = quizState.score;
+
+      // Traditional Evaluation Comments & Seals
+      const sealContainer = document.getElementById('results-manchu-seal');
+      const commentContainer = document.getElementById('results-comment');
+
+      let sealWord = '';
+      let sealTranslit = '';
+      let commentHtml = '';
+
+      if (quizState.score === 10) {
+        sealWord = 'ᠮᠠᡩᠠ'; // Mada
+        sealTranslit = 'ᠮᠠᡩᠠ！满分！';
+        commentHtml = '极其出色！你对第一字头的字母和穆麟德转写有着完美无瑕的记忆！';
+      } else if (quizState.score >= 7) {
+        sealWord = 'ᠰᠠᡳᠨ'; // Sain
+        sealTranslit = 'ᠰᠠᡳᠨ！不错！';
+        commentHtml = '非常棒！你的记忆较为熟练，只在极少数相近辅音上产生混淆，多练几次就能拿到满分！';
+      } else if (quizState.score >= 4) {
+        sealWord = 'ᡴᡳᠴᡝ'; // Kiće (Strive/Practice)
+        sealTranslit = '再练练吧';
+        commentHtml = '已初具成效，但某些发音组（如 k/g/h 阳性阴性的区别、c/j 组等）容易认错，建议查看字母表对照复习。';
+      } else {
+        sealWord = 'ᡴᡳᠴᡝᠪᡝ'; // Kićebe (Diligently)
+        sealTranslit = '继续加油！';
+        commentHtml = '满文作为音节竖写拼音文字，初学极易看错，不要气馁！请回到上方字母表一览多看，重新来过。';
+      }
+
+      sealContainer.innerHTML = `
+        <div class="seal-text" aria-label="评分评语印章: ${sealWord}">${sealWord}</div>
+        <div class="seal-translit">${sealTranslit}</div>
+      `;
+      commentContainer.innerText = commentHtml;
+
+      // Render Review Panel
+      const reviewContainer = document.getElementById('review-list');
+      reviewContainer.innerHTML = '';
+
+      if (quizState.wrongAnswers.length === 0) {
+        reviewContainer.innerHTML = `
+          <div class="perfect-badge">
+            <span>✨ 卓越学者！完美答题，无任何错题记录。 ✨</span>
+          </div>
+        `;
+      } else {
+        quizState.wrongAnswers.forEach(err => {
+          const item = document.createElement('div');
+          item.className = 'review-item';
+          
+          const targetAnswer = quizState.currentMode === 1 ? err.target.translit : err.target.manchu;
+          const userChoiceText = quizState.currentMode === 1 ? err.userChoice.translit : err.userChoice.manchu;
+
+          item.innerHTML = `
+            <div class="review-char-col">
+              <span class="review-manchu" aria-hidden="true">${err.target.manchu}</span>
+              <span class="review-translit">${err.target.translit}</span>
+            </div>
+            <div class="review-detail-col">
+              <div>
+                <span class="review-label font-bold">正确字音：</span>
+                <span class="review-val correct-val">${targetAnswer}</span>
+              </div>
+              <div>
+                <span class="review-label font-bold">你的选择：</span>
+                <span class="review-val incorrect-val">${userChoiceText}</span>
+              </div>
+              <div class="review-group-name">所属辅音群：${err.target.groupName}</div>
+            </div>
+          `;
+          reviewContainer.appendChild(item);
+        });
+      }
+    }
+
+    function restartQuiz() {
+      startQuizMode(quizState.currentMode);
+    }
+
+    function toggleQuizMode() {
+      const targetMode = quizState.currentMode === 1 ? 2 : 1;
+      startQuizMode(targetMode);
+    }
+
+    // ----------------------------------------------------
+    // INITIALIZATION ON LOAD
+    // ----------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      // 1. Render alphabet charts
+      renderAlphabet();
+      
+      // 2. Initialize default quiz (Mode 1) without scrolling
+      quizState.currentMode = 1;
+      quizState.currentIndex = 0;
+      quizState.score = 0;
+      quizState.wrongAnswers = [];
+      quizState.questions = generateQuizPool(10);
+      renderQuizQuestion();
+    });
+  </script>
+</body>
+</html>
